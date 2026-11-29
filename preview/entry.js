@@ -45,7 +45,7 @@ if (!params.get('fresh')) {
     { Title: 'Config', SettingValue: JSON.stringify(cfg) }
   ], author);
   seed('BrillTM_Employees', emps.map(employeeToItem), author);
-  seed('BrillTM_Requests', sampleRequests(cfg, emps, me).map((r) => requestToItem(r, (cfg.leaveTypes.find((t) => t.key === r.leaveType) || {}).name || r.leaveType, (emps.find((e) => e.email === r.employeeEmail) || {}).department || '')), author);
+  seed('BrillTM_Requests', sampleRequests(cfg, emps, me).map((r) => ({ Created: r.history[0].at, ...requestToItem(r, (cfg.leaveTypes.find((t) => t.key === r.leaveType) || {}).name || r.leaveType, (emps.find((e) => e.email === r.employeeEmail) || {}).department || '') })), author);
   seed('BrillTM_Ledger', sampleLedger(cfg, emps).map((l) => ({ Title: l.kind, EmployeeEmail: l.employeeEmail, LeaveType: l.leaveType, LeaveYear: l.leaveYear, Days: l.days, EntryKind: l.kind, Note: l.note, Effective: l.effective, ExpiresOn: l.expiresOn || '', UniqueKey: l.uniqueKey || '' })), author);
   seed('BrillTM_Notifications', [{ Title: 'Leave request waiting for your approval', Recipient: 'priya.nair@example.com', Body: 'Kenji Watanabe: Annual leave', Link: 'approvals', IsRead: false }], author);
   seed('BrillTM_Delegations', [], author);

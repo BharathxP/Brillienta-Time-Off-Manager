@@ -66,6 +66,15 @@ test('marketplace: app icon 96 px and five 1366×768 screenshots', () => {
   }
 });
 
+test('marketplace: every screenshot has a caption (headline and one line of explanation)', () => {
+  const captions = require('../tools/screenshots/captions.json');
+  assert.deepEqual(captions.map((c) => `images/${c.file}`), pkg.metadata.screenshotPaths, 'one caption per screenshot, same order');
+  for (const c of captions) {
+    assert.ok(c.title && c.title.length <= 60, `${c.file}: headline 1..60 characters`);
+    assert.ok(c.subtitle && c.subtitle.length <= 110, `${c.file}: explanation 1..110 characters`);
+  }
+});
+
 test('package: developer details (Teams rejects an app without them)', () => {
   const d = pkg.developer;
   assert.ok(d.name && d.name.length <= 32);

@@ -1,0 +1,32 @@
+[
+  {
+    "file": "screenshot-1.png",
+    "screen": "home",
+    "title": "Request time off in seconds",
+    "subtitle": "Balances, one-click templates and who is away this week — in SharePoint and Microsoft Teams."
+  },
+  {
+    "file": "screenshot-2.png",
+    "screen": "request",
+    "title": "Full days, half days, hours and recurring leave",
+    "subtitle": "Weekends and holidays are left out, and the balance and approval route show before you submit."
+  },
+  {
+    "file": "screenshot-3.png",
+    "screen": "calendar",
+    "title": "See who is away at a glance",
+    "subtitle": "Team calendar with holidays, pending and part-day leave, synced to Outlook and Teams calendars."
+  },
+  {
+    "file": "screenshot-4.png",
+    "screen": "approvals",
+    "title": "Multilevel approvals, without the chasing",
+    "subtitle": "Approve in bulk, delegate when away, and let reminders, escalation and auto-approval do the rest."
+  },
+  {
+    "file": "screenshot-5.png",
+    "screen": "reports",
+    "title": "Reports HR can act on",
+    "subtitle": "Leave by type, department and month, Excel exports, leave register and a Power BI connection."
+  }
+]

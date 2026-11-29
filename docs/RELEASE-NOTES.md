@@ -5,7 +5,8 @@
 Publication (Microsoft Marketplace and Teams, as for Brillienta Employee Directory):
 
 - App name **Brillienta Time Off Manager**; the long description ends with Get started, Help and Contact us links and
-  explains Sync to Teams. Five 1366 × 768 screenshots; the web part picker shows the app logo.
+  explains Sync to Teams. Five captioned 1366 × 768 screenshots (captions in `tools/screenshots/captions.json`); the
+  web part picker shows the app logo.
 - Teams app manifest v1.25 with `supportsChannelFeatures: tier1` and branded icons, shipped in `teams/` and validated
   against Microsoft's schema.
 - In Teams the app finds the Time Off Manager site by itself (tab setting, host site, or SharePoint search; several

@@ -60,7 +60,9 @@ export function sampleRequests(config: IConfig, people: IEmployee[], me: { email
     const dur = duration(config, ty, e, { start, end, unit, hours: opts.hours, kind: opts.kind || 'leave' });
     const steps = buildSteps(config, dir, [], ty, e, dur.days, t);
     const wf = opts.kind === 'compoff' ? { ...ty, autoApprove: { enabled: false, maxDays: 0 } } : ty;
-    const s = startWorkflow(wf, steps, dur.days, opts.waited ? hoursAgo(opts.waited) : now, e.name);
+    // Decided requests were submitted the day before the decision (realistic time-to-decide in reports).
+    const submitted = opts.waited ? hoursAgo(opts.waited) : opts.decide && opts.decide.length ? hoursAgo(20) : now;
+    const s = startWorkflow(wf, steps, dur.days, submitted, e.name);
     let r: Omit<ILeaveRequest, 'id' | 'created'> = {
       kind: opts.kind || 'leave',
       employeeEmail: e.email,

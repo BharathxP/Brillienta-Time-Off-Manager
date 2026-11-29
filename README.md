@@ -68,7 +68,7 @@ What the marketplace and Teams need is in the package and checked by `tests/pack
 | Item | Where |
 | --- | --- |
 | Name **Brillienta Time Off Manager**, short and long description (ends with Get started, Help and Contact us links) | `config/package-solution.json` |
-| App icon 96 px, five 1366 × 768 screenshots | `sharepoint/images/` (`npm run icons`, `node tools/screenshots/capture.cjs` after `npm run preview`) |
+| App icon 96 px, five captioned 1366 × 768 screenshots (headline and one line of explanation above the app) | `sharepoint/images/` — captions in `tools/screenshots/captions.json`; `npm run icons`, then `npm run preview` and `node tools/screenshots/capture.cjs` |
 | Web part picker icon = the app logo (not a font icon) | `TimeOffManagerWebPart.manifest.json` › `iconImageUrl` |
 | Teams app manifest v1.25 (`supportsChannelFeatures: tier1`), colour 192 px and white outline 32 px icons | `teams/` — regenerate with `npm run teams`, validated against Microsoft's schema |
 | Privacy statement and terms | `docs/PRIVACY.md`, `docs/TERMS.md` (published at brillienta.com/privacy and /terms) |

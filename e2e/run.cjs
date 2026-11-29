@@ -945,10 +945,13 @@ async function main() {
     await date.fill(day);
     await date.press('Enter');
     await a.keyboard.press('Escape');
-    await card.locator('input[type=text]').last().fill('Company day');
-    await card.locator('button:has-text("Add")').click();
+    await a.waitForTimeout(200);
+    await card.locator('.ms-TextField', { has: a.locator('label:text-is("Holiday")') }).locator('input').fill('Company day');
+    await card.locator('button', { hasText: /^Add$/ }).click();
     await a.click('button:has-text("Save changes")');
     await toast(a);
+    const saved = config(await state()).calendars.filter((c) => c.key === 'default')[0].holidays;
+    assert.ok(saved.some((h) => h.date === day && h.name === 'Company day'), 'holiday saved');
     const p = await open(eli, 'home');
     await openForm(p);
     await pickType(p, 'Casual leave');
